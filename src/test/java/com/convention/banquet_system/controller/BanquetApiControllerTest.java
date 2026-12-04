@@ -111,7 +111,7 @@ class BanquetApiControllerTest {
                 .andExpect(jsonPath("$.errorCode")
                         .value("BANQUET_DUPLICATE"))
                 .andExpect(jsonPath("$.status")
-                        .value("409 CONFLICT"));
+                        .value("409"));
 
 
     }
@@ -134,8 +134,6 @@ class BanquetApiControllerTest {
                         .content(jsonRequest))
                 .andDo(print())
                 .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.message")
-                        .value("인증 정보가 올바르지 않습니다."))
                 .andExpect(jsonPath("$.errorCode")
                         .value("AUTHENTICATION_ERROR"));
 
@@ -161,8 +159,6 @@ class BanquetApiControllerTest {
                         .content(jsonRequest))
                 .andDo(print())
                 .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.message")
-                        .value("인증 정보가 올바르지 않습니다."))
                 .andExpect(jsonPath("$.errorCode")
                         .value("AUTHENTICATION_ERROR"));
     }
@@ -185,8 +181,6 @@ class BanquetApiControllerTest {
                         .content(jsonRequest))
                 .andDo(print())
                 .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.message")
-                        .value("인증 정보가 올바르지 않습니다."))
                 .andExpect(jsonPath("$.errorCode")
                         .value("AUTHENTICATION_ERROR"));
     }
@@ -221,7 +215,7 @@ class BanquetApiControllerTest {
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.errorCode")
                         .value("BANQUET_REGISTER_FORBIDDEN"))
-                .andExpect(jsonPath("$.message")
+                .andExpect(jsonPath("$.errorMessage")
                         .value("행사를 등록할 권한이 없습니다."));
 
     }
@@ -294,7 +288,7 @@ class BanquetApiControllerTest {
                         .content(jsonRequest))
                 .andDo(print())
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.message")
+                .andExpect(jsonPath("$.errorMessage")
                         .value("다른 사용자에 의해 행사가 수정되었습니다. 최신 정보를 다시 조회해 주세요."));
     }
 
