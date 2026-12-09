@@ -288,8 +288,8 @@ class BanquetApiControllerTest {
                         .content(jsonRequest))
                 .andDo(print())
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.errorMessage")
-                        .value("다른 사용자에 의해 행사가 수정되었습니다. 최신 정보를 다시 조회해 주세요."));
+                .andExpect(jsonPath("$.errorCode")
+                        .value("CONFLICT_MODIFIED"));
     }
 
     @Test
@@ -321,7 +321,9 @@ class BanquetApiControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(jsonRequest))
                 .andDo(print())
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errorCode")
+                        .value("VALIDATION_ERROR"));
 
     }
 
