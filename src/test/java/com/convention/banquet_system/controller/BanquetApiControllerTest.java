@@ -26,8 +26,7 @@ import static org.mockito.Mockito.doThrow;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(BanquetApiController.class)
 @Import({LoginMemberArgumentResolver.class, HeaderLoginMemberProvider.class})
@@ -65,7 +64,7 @@ class BanquetApiControllerTest {
         given(memberRepository.findById(1L))
                 .willReturn(Optional.of(member));
 
-        given(banquetService.registerBanquet(any(), any())).willReturn(member.getMemberId());
+        given(banquetService.registerBanquet(any(), any())).willReturn(1L);
 
 
         mockMvc.perform(post("/api/banquets")
@@ -75,7 +74,8 @@ class BanquetApiControllerTest {
                 .andDo(print())
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.message").value("행사 생성 완료."))
-                .andExpect(jsonPath("$.banquetId").value(1L));
+                .andExpect(jsonPath("$.banquetId").value(1L))
+                .andExpect(header().exists("Location"));
 
     }
 

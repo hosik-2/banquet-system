@@ -9,10 +9,12 @@ import com.convention.banquet_system.service.result.BanquetUpdateResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.time.LocalDateTime;
 
 
@@ -30,8 +32,9 @@ public class BanquetApiController {
 
         Long banquetId = banquetService.registerBanquet(dto, actor);
         BanquetCreateResponse response = new BanquetCreateResponse(LocalDateTime.now(), banquetId, "행사 생성 완료.");
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
-        //201 상태코드랑 같이 메시지 반환하는 코드인데 이렇게 대충 쓰면 된다 . 찍어보자 모르겠으면
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Location", "/api/banquets/" + response.getBanquetId());
+        return new ResponseEntity<>(response, headers, HttpStatus.CREATED);
 
     }
 
