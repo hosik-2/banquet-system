@@ -1,9 +1,7 @@
 package com.convention.banquet_system.dto;
 
 import com.convention.banquet_system.domain.Venue;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,6 +15,7 @@ import java.time.LocalTime;
 public class BanquetUpdateRequest {
 
     @NotBlank
+    @Size(max = 255)
     private String banquetName;
 
     @NotNull
@@ -34,7 +33,7 @@ public class BanquetUpdateRequest {
     @NotNull
     private Venue venue;
 
-    @Positive
+    @PositiveOrZero
     private Integer guarantee;
 
     @NotNull
