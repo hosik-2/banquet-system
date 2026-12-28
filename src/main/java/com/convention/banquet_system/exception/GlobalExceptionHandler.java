@@ -1,6 +1,9 @@
 package com.convention.banquet_system.exception;
 
 import com.convention.banquet_system.auth.UnauthenticatedException;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -17,6 +20,11 @@ import java.util.List;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ApiResponse(
+            responseCode = "401",
+            description = "로그인 사용자 인증 실패",
+            content = @Content(mediaType = "application/json")
+    )
     @ExceptionHandler(UnauthenticatedException.class)
     public ResponseEntity<ErrorResponse> handleUnauthenticatedException(UnauthenticatedException e) {
         ErrorResponse response = new ErrorResponse(LocalDateTime.now(), ErrorCode.AUTHENTICATION_ERROR.name(), ErrorCode.AUTHENTICATION_ERROR.getMessage(), ErrorCode.AUTHENTICATION_ERROR.getStatus().value());
@@ -52,6 +60,11 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, ErrorCode.VALIDATION_ERROR.getStatus());
     }
 
+    @ApiResponse(
+            responseCode = "500",
+            description = "서버 내부 오류",
+            content = @Content(mediaType = "application/json")
+    )
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleException(Exception e) {
 
