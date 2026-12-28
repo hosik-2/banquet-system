@@ -120,7 +120,7 @@ public class Banquet {
     public void complete() {
         LocalDateTime dateTime = LocalDateTime.of(schedule.getBanquetDate(), schedule.getEndTime());
         if (dateTime.isAfter(LocalDateTime.now())) {
-            throw new BusinessException(ErrorCode.BANQUET_TIME_INVALID);
+            throw new BusinessException(ErrorCode.NOT_FINISHED);
         }
         if (status != BanquetStatus.CONFIRMED) {
             throw new BusinessException(ErrorCode.INVALID_STATUS_TRANSITION);

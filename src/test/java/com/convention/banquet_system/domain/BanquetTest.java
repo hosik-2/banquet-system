@@ -147,7 +147,7 @@ class BanquetTest {
         // PENDING 상테에서 complete() 예외 발생
         BusinessException exception3 = catchThrowableOfType(() -> banquet3.complete(), BusinessException.class);
 
-        assertThat(exception1.getErrorCode()).isEqualTo(ErrorCode.BANQUET_TIME_INVALID);
+        assertThat(exception1.getErrorCode()).isEqualTo(ErrorCode.NOT_FINISHED);
         assertThat(exception2.getErrorCode()).isEqualTo(ErrorCode.INVALID_STATUS_TRANSITION);
         assertThat(exception3.getErrorCode()).isEqualTo(ErrorCode.INVALID_STATUS_TRANSITION);
     }

@@ -1,9 +1,7 @@
 package com.convention.banquet_system.dto;
 
 import com.convention.banquet_system.domain.Venue;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,6 +22,7 @@ public class BanquetCreateRequest {
 //    private Long eventId; // 기본형 말고 래퍼클래스 쓰기(null값 허용 여부 -> PK필드는 래퍼클래스 쓰기)
 
     @NotBlank
+    @Size(max = 255)
     private String banquetName;
 
     @NotNull
@@ -41,7 +40,7 @@ public class BanquetCreateRequest {
     @NotNull
     private Venue venue;
 
-    @Positive
+    @PositiveOrZero
     private Integer guarantee;
 
 
