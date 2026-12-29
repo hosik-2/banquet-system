@@ -78,7 +78,7 @@ public class BanquetApiController {
     @Operation(summary = "행사 상세 조회")
     @ApiResponse(
             responseCode = "200",
-            content = @Content(mediaType = "application/json", schema = @Schema(implementation = BanquetCreateResponse.class))
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = BanquetDetailResponse.class))
     )
     @ApiResponse(
             responseCode = "404",
@@ -137,7 +137,7 @@ public class BanquetApiController {
     @Operation(summary = "행사 상태 수정")
     @ApiResponse(
             responseCode = "200",
-            content = @Content(mediaType = "application/json", schema = @Schema(implementation = BanquetUpdateResponse.class))
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = Long.class))
     )
     @ApiResponse(
             responseCode = "400",
