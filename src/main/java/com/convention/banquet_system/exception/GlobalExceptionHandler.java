@@ -76,6 +76,7 @@ public class GlobalExceptionHandler {
 
         log.error(e.getMessage());
         log.error(Arrays.toString(e.getStackTrace()));
+        log.error("서버 내부 오류 발생", e);
         return new ResponseEntity<>(response, ErrorCode.INTERNAL_SERVER_ERROR.getStatus());
 
     }
